@@ -1,3 +1,36 @@
+
+create database assignment2;
+
+--create table
+create table users (
+    user_id SERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    phone VARCHAR(20),
+    role VARCHAR(10) CHECK (role IN ('admin', 'customer'))
+);
+
+create table vehicles (
+    vehicle_id SERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    type VARCHAR(50) NOT NULL,
+    model INT NOT NULL,
+    registration_number VARCHAR(20) UNIQUE NOT NULL,
+    rental_price NUMERIC(10,2) NOT NULL,
+    status VARCHAR(20) CHECK (status IN ('available', 'rented', 'maintenance')) NOT NULL
+);
+
+create table bookings (
+    booking_id serial primary key,
+    user_id int not null,
+    vehicle_id int not null,
+    start_date date not null,
+    end_date date not null,
+    status varchar(20) check (status in ('pending', 'confirmed', 'completed', 'cancelled')) not null,
+    total_cost numeric(10,2) not null
+);
+
 Query 1: JOIN
 Requirement: Retrieve booking information along with Customer name and Vehicle name.
   
